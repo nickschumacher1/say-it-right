@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Say It Right</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f6f3;
+    --surface:#ffffff;
+    --surface-2:#e9efe9;
+    --ink:#15211b;
+    --ink-2:#43544b;
+    --ink-3:#6b7d72;
+    --line:#d5ddd5;
+    --accent:#14684c;
+    --accent-strong:#0d4f38;
+    --accent-soft:#dcefe4;
+    --warn:#a34a1f;
+    --warn-soft:#fbeadd;
+    --gold:#8a6d1f;
+    --gold-soft:#f6ecd2;
+    --shadow:0 10px 30px rgba(21,33,27,.08), 0 2px 6px rgba(21,33,27,.06);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1512;
+      --surface:#17211c;
+      --surface-2:#1e2b24;
+      --ink:#e9efeb;
+      --ink-2:#b3c2b8;
+      --ink-3:#87998d;
+      --line:#2c3d34;
+      --accent:#4cc38a;
+      --accent-strong:#7ad9ab;
+      --accent-soft:#1d352a;
+      --warn:#f0a173;
+      --warn-soft:#3a2417;
+      --gold:#e3c86e;
+      --gold-soft:#332c16;
+      --shadow:0 10px 30px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+  body{
+    margin:0;
+    font-family:"Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+  .wrap{max-width:1020px; margin:0 auto; padding:0 20px 64px}
+
+  /* ---------- Intro ---------- */
+  .intro{padding:44px 0 8px}
+  .intro h1{
+    font-family:"Newsreader", Georgia, serif;
+    font-weight:600;
+    font-size:clamp(2rem, 5.5vw, 3.3rem);
+    line-height:1.08;
+    letter-spacing:-.01em;
+    margin:0 0 14px;
+    max-width:16em;
+  }
+  .intro h1 em{font-style:italic; color:var(--accent)}
+  .intro p{font-size:1.06rem; color:var(--ink-2); max-width:38em; margin:0 0 10px}
+  .intro p strong{color:var(--ink)}
+  .howline{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .howline span{
+    font-size:.82rem; font-weight:600; color:var(--ink-2);
+    background:var(--surface); border:1px solid var(--line);
+    padding:7px 12px; border-radius:999px;
+  }
+  .howline span b{color:var(--accent); font-weight:800}
+
+  /* ---------- Coach ---------- */
+  .coach{
+    margin-top:30px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .coach-grid{display:grid; grid-template-columns:1fr; }
+  @media (min-width:860px){ .coach-grid{grid-template-columns:400px 1fr} }
+  .formside{padding:26px 24px 24px; border-bottom:1px solid var(--line)}
+  @media (min-width:860px){ .formside{border-bottom:none; border-right:1px solid var(--line)} }
+  .formside h2, .resultside h2{
+    font-size:.8rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--ink-3); margin:0 0 16px;
+  }
+  label.field{display:block; margin-bottom:16px}
+  label.field > span{display:block; font-size:.86rem; font-weight:700; margin-bottom:7px}
+  label.field small{display:block; font-weight:400; color:var(--ink-3); font-size:.78rem; margin-top:2px}
+  select, textarea{
+    width:100%; font:inherit; font-size:.97rem; color:var(--ink);
+    background:var(--bg); border:1px solid var(--line); border-radius:12px;
+    padding:11px 13px; appearance:none;
+  }
+  select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7d72' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 14px center; padding-right:36px;
+  }
+  textarea{min-height:104px; resize:vertical}
+  select:focus, textarea:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:transparent}
+  .tones{display:flex; gap:8px; flex-wrap:wrap}
+  .tones button{
+    flex:1 1 auto; padding:10px 12px; border-radius:999px; cursor:pointer;
+    border:1px solid var(--line); background:var(--bg); color:var(--ink-2);
+    font:inherit; font-size:.88rem; font-weight:600;
+  }
+  .tones button[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+  @media (prefers-color-scheme: dark){ .tones button[aria-pressed="true"]{color:#0e1512} }
+  .go{
+    width:100%; margin-top:4px; padding:14px 18px; border:none; border-radius:12px; cursor:pointer;
+    background:var(--accent); color:#fff; font:inherit; font-size:1rem; font-weight:800;
+  }
+  @media (prefers-color-scheme: dark){ .go{color:#0e1512} }
+  .go:hover{background:var(--accent-strong)}
+  .go:active{transform:translateY(1px)}
+
+  .resultside{padding:26px 24px 24px; background:var(--surface)}
+  .result-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .scenario-name{font-size:.86rem; font-weight:700; color:var(--accent); margin:0}
+  .theline{
+    font-family:"Newsreader", Georgia, serif;
+    font-size:clamp(1.35rem, 3.4vw, 1.75rem);
+    font-weight:600; line-height:1.32; margin:10px 0 6px;
+  }
+  .theline::before{content:"“"} .theline::after{content:"”"}
+  .line-actions{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 4px}
+  .line-actions button{
+    padding:9px 14px; border-radius:999px; cursor:pointer; font:inherit; font-size:.85rem; font-weight:700;
+    border:1px solid var(--line); background:var(--bg); color:var(--ink);
+  }
+  .line-actions button.primary{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+  .line-actions button:hover{border-color:var(--accent); color:var(--accent)}
+  .line-actions button.primary:hover{color:var(--bg); opacity:.88}
+  .copied{font-size:.82rem; color:var(--accent); font-weight:700; align-self:center; min-height:1em}
+  .blocks{display:grid; gap:12px; margin-top:16px}
+  @media (min-width:640px){ .blocks{grid-template-columns:1fr 1fr} }
+  .block{border-radius:14px; padding:15px 16px; font-size:.93rem}
+  .block h3{font-size:.74rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin:0 0 7px}
+  .block p{margin:0; color:var(--ink-2)}
+  .block p strong{color:var(--ink)}
+  .block.why{background:var(--accent-soft)}
+  .block.why h3{color:var(--accent)}
+  .block.avoid{background:var(--warn-soft)}
+  .block.avoid h3{color:var(--warn)}
+  .block.avoid .badline{font-family:"Newsreader", Georgia, serif; font-style:italic; font-size:1.02rem; color:var(--ink); display:block; margin-bottom:6px}
+  .block.follow{background:var(--gold-soft)}
+  .block.follow h3{color:var(--gold)}
+  .block.follow .fline{font-family:"Newsreader", Georgia, serif; font-weight:600; font-size:1.05rem; color:var(--ink); display:block; margin-bottom:6px}
+  .block.principle{background:var(--surface-2)}
+  .block.principle h3{color:var(--ink-3)}
+  .empty-note{color:var(--ink-3); font-size:.95rem}
+
+  /* ---------- Scenarios ---------- */
+  section{margin-top:52px}
+  section > h2{
+    font-family:"Newsreader", Georgia, serif; font-weight:600;
+    font-size:clamp(1.5rem, 3.5vw, 2rem); margin:0 0 6px; line-height:1.15;
+  }
+  section > p.lede{color:var(--ink-2); margin:0 0 20px; max-width:40em}
+  .scen-grid{display:grid; gap:12px; grid-template-columns:1fr}
+  @media (min-width:560px){ .scen-grid{grid-template-columns:1fr 1fr} }
+  @media (min-width:900px){ .scen-grid{grid-template-columns:1fr 1fr 1fr} }
+  .scen{
+    text-align:left; cursor:pointer; font:inherit;
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:16px 17px; color:var(--ink);
+    display:flex; flex-direction:column; gap:5px;
+  }
+  .scen:hover{border-color:var(--accent)}
+  .scen[aria-pressed="true"]{border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent)}
+  .scen .who{font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+  .scen .t{font-weight:700; font-size:1rem; line-height:1.3}
+  .scen .d{font-size:.87rem; color:var(--ink-2)}
+
+  /* ---------- Council ---------- */
+  .council-grid{display:grid; gap:12px; grid-template-columns:1fr}
+  @media (min-width:560px){ .council-grid{grid-template-columns:1fr 1fr} }
+  @media (min-width:900px){ .council-grid{grid-template-columns:1fr 1fr 1fr} }
+  .member{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:19px}
+  .member .yrs{font-size:.76rem; font-weight:700; color:var(--ink-3); letter-spacing:.06em}
+  .member h3{font-family:"Newsreader", Georgia, serif; font-size:1.3rem; font-weight:600; margin:3px 0 2px}
+  .member .book{font-style:italic; font-family:"Newsreader", Georgia, serif; color:var(--ink-2); font-size:.95rem; margin:0 0 10px}
+  .member .rule{font-size:.94rem; margin:0 0 10px}
+  .member .when{font-size:.84rem; color:var(--ink-2); margin:0; border-top:1px solid var(--line); padding-top:10px}
+  .member .when b{color:var(--accent)}
+
+  /* ---------- Rules ---------- */
+  .rules{list-style:none; margin:0; padding:0; display:grid; gap:0; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+  .rules li{display:flex; gap:16px; padding:17px 20px; border-bottom:1px solid var(--line); align-items:flex-start}
+  .rules li:last-child{border-bottom:none}
+  .rules .n{
+    flex:0 0 auto; width:32px; height:32px; border-radius:50%;
+    background:var(--accent-soft); color:var(--accent);
+    font-weight:800; font-size:.9rem; display:flex; align-items:center; justify-content:center; margin-top:1px;
+  }
+  .rules p{margin:0; font-size:.97rem}
+  .rules p b{display:block; font-size:1rem}
+  .rules p span{color:var(--ink-2); font-size:.9rem}
+
+  /* ---------- Rehearsal ---------- */
+  .rehearse{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px}
+  .rehearse ul{list-style:none; margin:0; padding:0; display:grid; gap:12px}
+  @media (min-width:700px){ .rehearse ul{grid-template-columns:1fr 1fr} }
+  .rehearse li{display:flex; gap:11px; font-size:.95rem; align-items:flex-start}
+  .rehearse .tick{
+    flex:0 0 auto; width:22px; height:22px; margin-top:2px; border-radius:6px;
+    background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center;
+  }
+  .rehearse li span{color:var(--ink-2)} .rehearse li b{color:var(--ink)}
+
+  footer{margin-top:56px; border-top:1px solid var(--line); padding-top:20px; color:var(--ink-3); font-size:.86rem; max-width:44em}
+  footer p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Intro -->
+  <header class="intro">
+    <h1>The conversation you’re dreading — <em>say it plain, say it right.</em></h1>
+    <p>Everybody has one talk they keep putting off: the boss, the ex, the neighbor, the kid. This coach hands you <strong>the line you’d actually say out loud</strong> — not a script off a motivational poster — plus why it works, what not to say, and what to say when they push back.</p>
+    <p>The advice isn’t a chatbot’s guess. It’s built on the books that have taught people to handle people for 400 years: <strong>Carnegie, Gracián, Chesterfield, and the rest of the council.</strong></p>
+    <div class="howline" aria-label="How it works">
+      <span><b>1.</b> Pick a situation or describe your own</span>
+      <span><b>2.</b> Get the line</span>
+      <span><b>3.</b> Tune it firmer or softer</span>
+      <span><b>4.</b> Say it out loud once before you go</span>
+    </div>
+  </header>
+
+  <!-- Coach -->
+  <div class="coach" id="coach">
+    <div class="coach-grid">
+      <div class="formside">
+        <h2>Your situation</h2>
+        <label class="field">
+          <span>Who are you talking to?</span>
+          <select id="who">
+            <option value="boss">My boss</option>
+            <option value="coworker">A coworker</option>
+            <option value="partner">My partner</option>
+            <option value="family">Family</option>
+            <option value="kid">My kid</option>
+            <option value="neighbor">A neighbor</option>
+            <option value="friend">A friend</option>
+            <option value="customer">A customer / client</option>
+            <option value="ex">An ex</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>What do you need to do?</span>
+          <select id="goal">
+            <option value="ask">Ask for something</option>
+            <option value="mistake">Own a mistake</option>
+            <option value="no">Say no / set a boundary</option>
+            <option value="apologize">Apologize</option>
+            <option value="disagree">Disagree</option>
+            <option value="badnews">Break bad news</option>
+            <option value="credit">Call something out</option>
+            <option value="help">Ask for help</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Describe it in your own words <small>Optional — the coach listens for the details that matter: a raise, a missed shift, a borrowed tool that never came back.</small></span>
+          <textarea id="details" placeholder="e.g. I’ve covered the weekend call-outs for six months and I want to ask about a raise without sounding like I’m threatening to quit…"></textarea>
+        </label>
+        <div class="field" style="margin-bottom:18px">
+          <span style="display:block; font-size:.86rem; font-weight:700; margin-bottom:7px">Tone</span>
+          <div class="tones" role="group" aria-label="Tone">
+            <button type="button" data-tone="gentle" aria-pressed="false">Gentle</button>
+            <button type="button" data-tone="steady" aria-pressed="true">Calm &amp; firm</button>
+            <button type="button" data-tone="direct" aria-pressed="false">Direct</button>
+          </div>
+        </div>
+        <button class="go" id="goBtn" type="button">Get the line</button>
+      </div>
+
+      <div class="resultside" aria-live="polite">
+        <div class="result-head">
+          <h2 style="margin:0">Say this</h2>
+          <p class="scenario-name" id="scenarioName"></p>
+        </div>
+        <p class="theline" id="theLine"></p>
+        <div class="line-actions">
+          <button type="button" class="primary" id="copyBtn">Copy the line</button>
+          <button type="button" id="softerBtn">Make it softer</button>
+          <button type="button" id="firmerBtn">Make it firmer</button>
+          <span class="copied" id="copiedMsg" role="status"></span>
+        </div>
+        <div class="blocks">
+          <div class="block why">
+            <h3>Why it works</h3>
+            <p id="whyText"></p>
+          </div>
+          <div class="block principle">
+            <h3>The principle</h3>
+            <p id="principleText"></p>
+          </div>
+          <div class="block avoid">
+            <h3>Don’t say this</h3>
+            <span class="badline" id="avoidLine"></span>
+            <p id="avoidText"></p>
+          </div>
+          <div class="block follow">
+            <h3>If they push back</h3>
+            <span class="fline" id="followLine"></span>
+            <p id="followText"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scenarios -->
+  <section aria-labelledby="scenH">
+    <h2 id="scenH">Twelve talks everybody dreads</h2>
+    <p class="lede">Tap one and it loads into the coach above, words and all. Change the tone, make it yours, then say it out loud once — hearing your own voice say it is half the battle.</p>
+    <div class="scen-grid" id="scenGrid"></div>
+  </section>
+
+  <!-- Council -->
+  <section aria-labelledby="councilH">
+    <h2 id="councilH">The council behind the lines</h2>
+    <p class="lede">Six dead men who understood people better than most of us alive. Every line in this coach traces back to one of them — when a principle is named, that’s whose it is.</p>
+    <div class="council-grid">
+      <article class="member">
+        <span class="yrs">1888–1955 · America</span>
+        <h3>Dale Carnegie</h3>
+        <p class="book">How to Win Friends and Influence People (1936)</p>
+        <p class="rule">Don’t criticize, condemn, or complain. Talk in terms of the other person’s interests, and let them save face — a man convinced against his will is of the same opinion still.</p>
+        <p class="when"><b>Call on him when:</b> you need something from somebody and can’t afford to make an enemy asking for it.</p>
+      </article>
+      <article class="member">
+        <span class="yrs">1601–1658 · Spain</span>
+        <h3>Baltasar Gracián</h3>
+        <p class="book">The Art of Worldly Wisdom (1647)</p>
+        <p class="rule">Never open with your highest card, never compete with a man who has nothing to lose, and leave people wanting more of you — not less. Timing is a kind of honesty.</p>
+        <p class="when"><b>Call on him when:</b> the room has politics in it and the wrong sentence will follow you for a year.</p>
+      </article>
+      <article class="member">
+        <span class="yrs">1694–1773 · England</span>
+        <h3>Lord Chesterfield</h3>
+        <p class="book">Letters to His Son (1774)</p>
+        <p class="rule">Manner carries what words can’t. Speak so the other person feels attended to, never lectured — people forgive a refusal they won’t forgive being talked down to.</p>
+        <p class="when"><b>Call on him when:</b> the facts are on your side but your delivery could still lose the day.</p>
+      </article>
+      <article class="member">
+        <span class="yrs">121–180 · Rome</span>
+        <h3>Marcus Aurelius</h3>
+        <p class="book">Meditations</p>
+        <p class="rule">You control the sentence, not the reaction. Say the true thing cleanly, once, and let the rest be theirs — anger at how they take it is a second problem you gave yourself.</p>
+        <p class="when"><b>Call on him when:</b> you’ve rehearsed their comeback more than your own line, and it’s eating you alive.</p>
+      </article>
+      <article class="member">
+        <span class="yrs">551–479 BC · China</span>
+        <h3>Confucius</h3>
+        <p class="book">The Analects</p>
+        <p class="rule">Call things by their right names. Half of every hard talk is two people using the same word for different things — name what actually happened and the argument shrinks.</p>
+        <p class="when"><b>Call on him when:</b> the conversation keeps sliding sideways into old history and hurt feelings.</p>
+      </article>
+      <article class="member">
+        <span class="yrs">384–322 BC · Greece</span>
+        <h3>Aristotle</h3>
+        <p class="book">Rhetoric · Nicomachean Ethics</p>
+        <p class="rule">Character is the strongest argument you own. People believe the man whose habits they’ve watched — so the line works because of the hundred days before it, not the sentence itself.</p>
+        <p class="when"><b>Call on him when:</b> you’re tempted to win this one talk at the cost of being believed in the next ten.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Rules -->
+  <section aria-labelledby="rulesH">
+    <h2 id="rulesH">Five rules that hold in every room</h2>
+    <p class="lede">If you forget the line, remember these. They’ve survived four centuries because people haven’t changed.</p>
+    <ol class="rules">
+      <li><span class="n">1</span><p><b>Name the act, never the person.</b><span>“The report was late” can be fixed. “You’re careless” can only be fought. Carnegie built a career on this one distinction.</span></p></li>
+      <li><span class="n">2</span><p><b>Start with their side of it.</b><span>One true sentence about what it looks like from their chair buys you the right to be heard on yours.</span></p></li>
+      <li><span class="n">3</span><p><b>Say it once, cleanly — then stop.</b><span>Repeating yourself louder reads as doubt. Gracián: a thing said twice with heat is believed half as much.</span></p></li>
+      <li><span class="n">4</span><p><b>Leave them a door to walk through.</b><span>Never corner a person into defending their pride. Give them a way to agree with you that doesn’t cost them face.</span></p></li>
+      <li><span class="n">5</span><p><b>End with what happens next.</b><span>A hard talk without a next step just reopens tomorrow. A date, a task, a check-in — something with a handle on it.</span></p></li>
+    </ol>
+  </section>
+
+  <!-- Rehearsal -->
+  <section aria-labelledby="rehH">
+    <h2 id="rehH">Before you walk in</h2>
+    <p class="lede">Two minutes of this beats an hour of worrying in the truck.</p>
+    <div class="rehearse">
+      <ul>
+        <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Say the line out loud once.</b> Not in your head — out loud. Your mouth needs to have been there before.</span></li>
+        <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Pick your moment.</b> Not when they’re rushed, hungry, or in front of an audience. Private and unhurried, or wait.</span></li>
+        <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Know your walk-away.</b> Decide beforehand what you’ll accept and what ends the talk. Decide it calm, not mid-argument.</span></li>
+        <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Then actually listen.</b> Their first answer tells you which conversation you’re really in. Adjust — don’t just fire the next prepared line.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Say It Right</strong> — a coach for hard conversations. The lines are starting points, not scripts: swap in your real names, dates, and details, because a true detail you can picture beats a polished sentence that could’ve come from anybody.</p>
+    <p>Principles drawn from Carnegie’s <em>How to Win Friends and Influence People</em>, Gracián’s <em>Art of Worldly Wisdom</em>, Chesterfield’s <em>Letters</em>, Marcus Aurelius’s <em>Meditations</em>, the <em>Analects</em>, and Aristotle’s <em>Rhetoric</em>.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- Scenario library ---------------- */
+  var SCENARIOS = [
+    {
+      id:"raise", who:"boss", goal:"ask", title:"Ask your boss for a raise",
+      desc:"You’ve earned more than you’re getting. Say it without threatening anybody.",
+      details:"I’ve taken on more this year and I want to ask about a raise.",
+      lines:{
+        gentle:"I’ve been thinking about my pay, and I wanted to talk it through with you. I’ve picked up a lot this year — I’d like to see if there’s a way to bring what I make closer to what I’m doing.",
+        steady:"I’d like to talk about my pay. This year I’ve taken on work that wasn’t in my job when I started, and it’s getting done right. I think my pay should catch up to that, and I want to figure out how we get there.",
+        direct:"I’m asking for a raise. Here’s what I’ve taken on this year and what it’s worth. If the money isn’t there right now, tell me what has to happen — and by when — for it to be there."
+      },
+      why:"It leads with the work, not the want. Your boss hears a record he can take to <strong>his</strong> boss — you’ve handed him the argument he needs to say yes.",
+      principle:"<strong>Carnegie:</strong> talk in terms of the other person’s interests. A raise framed as value delivered is a business case; framed as need, it’s a favor — and favors are easy to postpone.",
+      avoidLine:"“I’ve been here this long and I never get anything — and I know what the new guy makes.”",
+      avoid:"Comparing yourself to a coworker and keeping score out loud turns a pay talk into a grievance. He stops hearing your record and starts defending the company.",
+      followLine:"“I hear you. Can we put a date on it — what do I need to show you by then?”",
+      follow:"If he says the budget’s frozen, don’t argue the budget. Get the standard and the date in the open. A date turns a brush-off into a promise you can point to."
+    },
+    {
+      id:"mistake", who:"boss", goal:"mistake", title:"Tell your boss you made a mistake",
+      desc:"He’s going to find out. The only choice is whether he hears it from you first.",
+      details:"I made a mistake at work and I need to tell my boss before it gets worse.",
+      lines:{
+        gentle:"I need to tell you something before you hear it anywhere else — I got this one wrong, and I’m sorry I didn’t catch it sooner. Here’s what happened, and here’s what I’m doing about it.",
+        steady:"I’m coming to you first because it’s mine: I messed this up. Here’s exactly what happened, here’s what I’ve already done to fix it, and here’s how I’ll keep it from happening again.",
+        direct:"I made the mistake on this one. No excuses and nobody else is in it. This is the damage, this is the fix, and this is what changes so it doesn’t repeat."
+      },
+      why:"Owning it first, fast, and whole does three things: it makes you the source, it ends his investigation before it starts, and the fix you bring proves the mistake isn’t your character — it’s an event.",
+      principle:"<strong>Marcus Aurelius:</strong> you control the telling, not the outcome. And <strong>Carnegie:</strong> admit your own errors before anyone else gets the chance to point at them — it disarms the room.",
+      avoidLine:"“It wasn’t really my fault — if the schedule hadn’t changed / if he’d told me…”",
+      avoid:"Every “but” after an admission deletes the admission. He hears the excuse and nothing else, and now there are two problems: the mistake, and whether you can be trusted to own one.",
+      followLine:"“You’re right to be frustrated. Tell me what you need from me to make this right, and you’ll have it.”",
+      follow:"If he’s hot, don’t defend — absorb and redirect to the remedy. Let him name what “fixed” looks like; people calm down when they’re setting the terms."
+    },
+    {
+      id:"sayno", who:"boss", goal:"no", title:"Say no to more work without sounding lazy",
+      desc:"Your plate is full. A flat no gets remembered; a trade gets respected.",
+      details:"I’m being asked to take on more work and there’s no room for it.",
+      lines:{
+        gentle:"I want to help with this — I do. Right now my plate’s honestly full, and if I pile this on, something you’re counting on will slip. Could we look at what I’ve got and pick what moves?",
+        steady:"I can take this on — but not on top of everything else. Something has to come off my plate to make room, and I’d rather you pick what it is than have me guess wrong.",
+        direct:"No — not because I won’t, because I can’t do it right alongside what I already have. If this matters most, tell me what to set down and I’ll pick this up today."
+      },
+      why:"You never said the word “can’t” about yourself — you made it arithmetic. A boss can argue with an attitude; he can’t argue with hours in a day, and you’ve let him keep the authority by letting him choose the trade.",
+      principle:"<strong>Gracián:</strong> a refusal delivered as a choice costs you nothing. Give a man two doors and he forgets you closed the third.",
+      avoidLine:"“That’s not my job.”",
+      avoid:"True or not, it’s the sentence that gets repeated about you in rooms you’re not in. It answers a scheduling problem with a character statement — yours.",
+      followLine:"“Fair enough — then here’s my order of priorities as I see them. Tell me where I’ve got it wrong.”",
+      follow:"If he insists it all has to get done, make him rank it. A ranked list is a decision he owns; if something slips, it slipped at his priority, not your effort."
+    },
+    {
+      id:"credit", who:"coworker", goal:"credit", title:"A coworker took credit for your work",
+      desc:"Say it once, privately, like a man stating weather — not like a man starting a war.",
+      details:"A coworker presented my work as theirs in front of other people.",
+      lines:{
+        gentle:"Hey, can I talk to you about the meeting? The work that got walked through was mine, and my name never came up. I don’t think you meant anything by it — I just need that set straight going forward.",
+        steady:"I want to clear something up while it’s small. That was my work in the meeting, and it got presented like it was yours. I’m not looking for a fight — I’m looking for my name on my work, same as you’d want.",
+        direct:"That was my work, and you knew it when you presented it. I’m telling you privately once: it doesn’t happen again. Next time it gets corrected in the room, in front of everybody."
+      },
+      why:"Private, prompt, and specific. You’ve given him the cheapest possible exit — fix it going forward — and the “same as you’d want” line makes your standard one he already holds for himself.",
+      principle:"<strong>Carnegie:</strong> let the other person save face. A man corrected in private can change; a man shamed in public can only retaliate.",
+      avoidLine:"“Some people around here like taking credit for work they didn’t do.” (said to the room)",
+      avoid:"The public hint fools nobody and convicts nobody — he denies it, you look bitter, and the room files you under “drama.” Handle it face to face or not at all.",
+      followLine:"“I’m glad it was a misunderstanding. Next time it comes up in the meeting, I’ll walk through my part — that keeps it clean for both of us.”",
+      follow:"If he claims it was an accident, accept the story and attach the remedy anyway. You don’t need his confession; you need the behavior to change."
+    },
+    {
+      id:"apology", who:"friend", goal:"apologize", title:"Apologize without groveling",
+      desc:"A real apology is short, specific, and doesn’t ask to be comforted.",
+      details:"I owe somebody an apology and I don’t want to make it worse.",
+      lines:{
+        gentle:"I’ve been thinking about what I did, and I owe you an apology. I was wrong, I’m sorry it landed on you, and I understand if it takes you a while with it. No pressure to answer this right now.",
+        steady:"I was wrong, and I’m not going to dress it up. I’m sorry — for what it did to you, not just that it happened. Here’s what I’m doing so it doesn’t happen again.",
+        direct:"I owe you a straight apology: I did it, it was wrong, I’m sorry. I’m not asking you to make me feel better about it. I just needed you to hear it from me."
+      },
+      why:"It names the act, owns it without a “but,” and asks for nothing back. The moment an apology asks for forgiveness on the spot, it stops being a gift and becomes a bill.",
+      principle:"<strong>Aristotle:</strong> character is habit, not a speech. One apology followed by changed behavior outweighs ten followed by the same behavior.",
+      avoidLine:"“I’m sorry if you felt that way / I’m sorry, but you have to understand…”",
+      avoid:"“Sorry if” apologizes for their feelings, not your act — everybody hears the difference. And anything after “but” is the real message; the sorry was just the wrapper.",
+      followLine:"“You don’t have to answer that today. I meant it, and I’ll leave it with you.”",
+      follow:"If they’re not ready to accept it, let it sit. Pushing for absolution turns your apology into their job. Say it, mean it, and give it time to work."
+    },
+    {
+      id:"family", who:"family", goal:"no", title:"Set a boundary with family",
+      desc:"Money, holidays, how you raise your kids — love them and hold the line at the same time.",
+      details:"I need to set a boundary with family and it always turns into an argument.",
+      lines:{
+        gentle:"I love you, and I’m not bringing this up to fight. I can do this part — and this other part I can’t, and it’s not because I don’t care. It’s just where I land, and I need you to let it be landed.",
+        steady:"I’m going to say this once, with love, and then I’m not going to re-argue it every visit: I can help with this. I can’t do that. That’s not a negotiation — that’s me telling you the truth so we don’t keep bruising each other over it.",
+        direct:"This is my answer and it’s not going to change if we go another round: no on that, yes on this. I’d rather tell you plain now than resent you later — that’s me protecting us, not pushing you away."
+      },
+      why:"It separates the relationship from the decision — “I love you” and “no” in the same breath, so they can’t make the no mean the love is gone. And saying it once, then not re-litigating it, is what makes it a boundary instead of a debate topic.",
+      principle:"<strong>Confucius:</strong> call things by their right names. This isn’t rejection, it’s a limit — name it that, plainly, and half the hurt drains out of it.",
+      avoidLine:"“You always do this. Every single time. This is exactly like when…”",
+      avoid:"“Always” opens the archives, and now you’re trying three old cases along with this one. Family fights are lost in the second sentence, when history walks in.",
+      followLine:"“I know you’re disappointed. I’m not going to change my mind, but I’m also not going anywhere. We’re still us.”",
+      follow:"If they push or go quiet, hold the line and re-offer the relationship in the same breath. Warmth with a firm edge — that’s the whole technique."
+    },
+    {
+      id:"badnews", who:"customer", goal:"badnews", title:"Break bad news",
+      desc:"A delay, a cost, a plan that fell through. First, fast, and with what happens next.",
+      details:"I have to tell someone something they don’t want to hear.",
+      lines:{
+        gentle:"I wanted you to hear this from me, not find it out — we’ve hit a problem, and I’m sorry, because I know it lands on you. Here’s what happened, and here’s what I’m doing about it.",
+        steady:"I’m not going to dress this up: the news isn’t good. Here’s what happened, here’s what it means for you, and here’s exactly what I’m doing next — starting today.",
+        direct:"Bad news, straight: it’s not going to happen the way we planned. I’ll tell you why in one breath, then I’ll tell you the plan — because there is one."
+      },
+      why:"People can absorb almost any fact delivered early by the person responsible. What they can’t forgive is finding out late, or from somebody else. The “here’s what I’m doing” tail is what turns bad news into a plan.",
+      principle:"<strong>Chesterfield:</strong> manner carries what words can’t. Bad news said calmly, early, and looking them in the eye is remembered as honesty; the same news dragged out is remembered as hiding.",
+      avoidLine:"“Don’t shoot the messenger, but…” / “It’s not my department, but…”",
+      avoid:"Disowning the news before you deliver it tells them you won’t own the fix either. If you’re the one standing there, you’re the one they’ll judge — stand there fully.",
+      followLine:"“That’s a fair reaction. I’d be frustrated too. Judge me on what happens next — here’s the first step and when you’ll hear from me.”",
+      follow:"If they blow up, agree with the feeling, not the blame, and point at the next step. Anger needs somewhere to go; give it a date and a deliverable."
+    },
+    {
+      id:"help", who:"friend", goal:"help", title:"Ask for help without feeling small",
+      desc:"Most people are glad to be asked. The trick is asking like it means something.",
+      details:"I need to ask someone for help and I hate asking.",
+      lines:{
+        gentle:"I don’t ask for help easy, so I hope you know this means something: I could really use a hand with this. No pressure if you can’t — I just couldn’t not ask you first.",
+        steady:"I need help, and you’re the person I trust to ask. Here’s the situation, here’s exactly what I need, and here’s when. If you can, I’ll owe you one — and I pay my debts.",
+        direct:"Straight up: I’m in a spot and I need you. This is what I need and this is the deadline. Yes or no, no hard feelings either way — but I need an answer I can plan around."
+      },
+      why:"A specific ask with a deadline respects them twice: it says you thought about what you actually need, and it gives them a clean way to say yes — or no — without a fog of obligation.",
+      principle:"<strong>Carnegie</strong>, by way of Ben Franklin: asking a person for a well-chosen favor makes them like you more, not less — people grow attached to those they’ve helped. You’re not spending friendship; used right, you’re building it.",
+      avoidLine:"“You’re my last resort, nobody else would help me…”",
+      avoid:"It makes the favor sound like a burden nobody else would carry, and flatters nobody. Ask like they’re your first choice — because if they’re hearing it, they should be.",
+      followLine:"“I mean it — thank you. And the day you need a hand, don’t even finish the sentence.”",
+      follow:"Whether they say yes or no, close with the debt acknowledged out loud. Help remembered is help that gets offered again."
+    },
+    {
+      id:"disagree", who:"boss", goal:"disagree", title:"Disagree with your boss in a meeting",
+      desc:"Dissent without drawing blood — in front of witnesses, no less.",
+      details:"I disagree with a decision and I need to say so in front of people.",
+      lines:{
+        gentle:"I might be seeing this wrong, and I want to say it while we can still use it — the part that worries me is this. Can we walk through that piece before we lock in?",
+        steady:"I see it differently, and I’d be doing you a disservice if I sat on it: here’s the part that concerns me and why. If I’m missing something, show me — I’d rather be corrected here than proven right later.",
+        direct:"I disagree, and I’ll say why once, plainly: this is the risk as I see it. It’s your call and I’ll back the call — but I needed it on the record that the concern was raised."
+      },
+      why:"You’ve attacked the plan’s weak point and nobody’s competence, offered to be corrected, and promised loyalty to the final call. That combination is what makes bosses keep asking your opinion instead of dreading it.",
+      principle:"<strong>Carnegie:</strong> begin with a question and let the other man find the flaw himself where you can — and never tell a man he’s wrong outright when a concern, honestly raised, will do the work.",
+      avoidLine:"“That’ll never work.” / “We tried that in ’09 and it was a disaster.”",
+      avoid:"Prophecy and history both sound like turf defense. A concern about a specific part can be answered; a verdict on the whole idea can only be fought.",
+      followLine:"“You’ve got it — your call, and I’ll make it work. If that one piece starts to wobble, I’ll bring it to you early, not late.”",
+      follow:"If the decision goes against you, commit out loud and completely. The man who backs a call he argued against is the man whose next objection gets a hearing."
+    },
+    {
+      id:"partner", who:"partner", goal:"disagree", title:"Bring up the hard thing with your partner",
+      desc:"The talk you rehearse in the shower. Bring it up like you want the two of you to win.",
+      details:"There’s something I need to bring up with my partner and I don’t want it to become a fight.",
+      lines:{
+        gentle:"Can we talk about something? I’m bringing it up because I want us good, not because I want a fight. It’s been on my mind, and I’d rather say it clumsy than let it sit and grow teeth.",
+        steady:"I need to talk about this, and I need you to hear the whole of it before we react to any of it: when this happens, here’s what it does to me — and here’s what I’m asking for. Then I want your side, all of it.",
+        direct:"We need to talk about this tonight, not next month. I love you, and this isn’t working for me — here it is, plain. I’m not leaving the table until we’ve both actually said our piece."
+      },
+      why:"It declares the purpose up front — “I want us good” — so she hears a teammate raising a problem, not a prosecutor opening a case. Asking to be heard fully, then offering the same, turns a verdict into a negotiation.",
+      principle:"<strong>Confucius</strong> again, and Carnegie with him: name what the talk is <em>for</em> before you name what’s wrong. People defend against accusations; they join conversations.",
+      avoidLine:"“We need to talk.” (then a four-hour pause) / “You never… you always…”",
+      avoid:"The four-word warning shot with no payload is just dread on an installment plan. And “never / always” hands her a false statement to disprove instead of a true one to answer.",
+      followLine:"“Okay. I hear you — say that part again, slower. I want to get your side right before I answer it.”",
+      follow:"If it heats up, slow it down by asking for her side again, word for word. Being accurately heard cools a room faster than any argument ever won."
+    },
+    {
+      id:"neighbor", who:"neighbor", goal:"credit", title:"Talk to the neighbor",
+      desc:"Noise, dogs, a fence line, parking. You still have to live next to this person on Friday.",
+      details:"Something a neighbor is doing is becoming a problem and I need to bring it up.",
+      lines:{
+        gentle:"Hey — got a minute? I should’ve mentioned this sooner instead of letting it build, and that part’s on me. It’s getting to be a problem on my side of the fence. Can we figure out something that works for both houses?",
+        steady:"Neighbor to neighbor, I’d rather talk to you than about you: this has become a real problem at my place. I’m not here to start something — I’m here because I figure we can solve it cheaper with a conversation than any other way.",
+        direct:"I’ll keep this short and friendly: this has to change, and I wanted you to hear it from me first, face to face. Here’s what I need — now tell me what you need, and let’s find where those two fit."
+      },
+      why:"Owning your delay (“I should’ve said something sooner”) disarms the first defense — that you’ve been silently building a case. And “both houses” frames it as a shared puzzle with a man you’ll see at the mailbox for years.",
+      principle:"<strong>Gracián:</strong> never compete with a man who has nothing to lose — and never make an enemy of a man you can’t move away from. Neighbor wars are the purest lose-lose there is.",
+      avoidLine:"“I’ve called the city / I talked to the other neighbors and they all agree…”",
+      avoid:"Threats and coalitions end the conversation and start the feud. Everything you say to a neighbor should be sayable at a cookout a year from now.",
+      followLine:"“I appreciate you hearing me out. Let’s try it this way for a couple weeks and see how it sits — I’ll check back, friendly.”",
+      follow:"Close with a trial period and a friendly check-back. It gives him a face-saving way to comply and gives you a natural, non-hostile moment to follow up."
+    },
+    {
+      id:"kid", who:"kid", goal:"disagree", title:"The talk with your kid",
+      desc:"Discipline that lands without breaking the line between you. They’ll remember the tone at thirty.",
+      details:"I need to have a serious talk with my kid about something they did.",
+      lines:{
+        gentle:"Hey. I’m not mad at who you are — I need to talk about something that happened, and I want to hear your side first, all of it. Then I’ll tell you mine, and we’ll figure out where we land.",
+        steady:"Sit down a second. I’m going to tell you what I know, then you’re going to tell me what I don’t — because there’s always a piece I don’t. I’m not here to yell. I’m here because this matters and so do you.",
+        direct:"Here’s the deal: what happened isn’t okay, and you already know it. I’m not going to pretend it is, and I’m not going to stop being in your corner either. Both of those are true at the same time. Now — talk to me."
+      },
+      why:"Separating the kid from the act — “not mad at who you are” — keeps them listening instead of defending their whole self. Hearing their side first isn’t softness; it’s how you get the true story instead of the scared one.",
+      principle:"<strong>Carnegie</strong>, aimed at the smallest audience there is: ask questions instead of giving orders, and let them save face. A kid who feels heard at twelve still calls at twenty-five.",
+      avoidLine:"“Because I said so.” / “When I was your age…”",
+      avoid:"“Because I said so” spends authority you’ll need later, on a fight that didn’t require it. And your childhood, however true, sounds to them like a story where they’re the disappointment.",
+      followLine:"“I believe you. And the consequence still stands — that’s not me not trusting you, that’s how the world works. We’re good. This part’s over.”",
+      follow:"End it — really end it. Name that it’s over and you’re good. A kid who has to guess whether they’re still in trouble at bedtime learns anxiety, not the lesson."
+    }
+  ];
+
+  /* ---------------- Goal-based generator (free text) ---------------- */
+  var WHO_LABEL = { boss:"your boss", coworker:"your coworker", partner:"your partner", family:"your family", kid:"your kid", neighbor:"your neighbor", friend:"your friend", customer:"them", ex:"your ex" };
+
+  var KEYWORDS = [
+    { re:/raise|pay|salary|promotion|promoted/i, id:"raise" },
+    { re:/credit|presented my|took my idea|my work/i, id:"credit" },
+    { re:/mistake|messed up|screwed up|my fault|error/i, id:"mistake" },
+    { re:/apolog|sorry|forgive/i, id:"apology" },
+    { re:/neighbor|fence|noise|dog|barking|parking/i, id:"neighbor" },
+    { re:/kid|son|daughter|child|teen/i, id:"kid" },
+    { re:/partner|wife|husband|girlfriend|boyfriend|spouse/i, id:"partner" },
+    { re:/bad news|cancel|delay|can'?t make|won'?t be able|fell through/i, id:"badnews" },
+    { re:/help|hand|favor|favour|borrow/i, id:"help" },
+    { re:/overtime|extra work|weekend|shift|take on|more work|boundary|too much/i, id:"sayno" }
+  ];
+
+  var GOAL_FALLBACK = {
+    ask:{
+      gentle:"I wanted to talk something through with you — it matters to me, and you’re the person it has to come through. Here’s what I’m hoping for, and here’s why I think it’s fair for both of us.",
+      steady:"I’m going to ask you for something plainly, because dancing around it wastes both our time: here’s what I’m asking, here’s my reasoning, and I’d rather hear an honest no than a maybe that means no.",
+      direct:"Here’s my ask, straight: this is what I need, this is why, and this is when I need an answer by. Tell me yes, tell me no, tell me what would make it yes.",
+      why:"A clean ask — the thing, the reason, the timeline — respects the other person’s intelligence and gives them something they can actually answer. Vague asks get vague answers, and vague answers rot.",
+      principle:"<strong>Carnegie:</strong> get the other person saying “yes, yes” early by grounding the ask in reasons they already agree with.",
+      avoidLine:"“I hate to even ask, this is probably stupid, forget it, it’s nothing…”",
+      avoid:"Apologizing for the ask before you make it tells them the answer should be no. If it’s worth asking, it’s worth asking like you mean it.",
+      followLine:"“I appreciate you hearing it. If it’s not this, is there a version of it that works for you?”",
+      follow:"If the answer is no, negotiate the shape, not the verdict. A smaller yes today beats a grudge about a no."
+    },
+    mistake:{
+      gentle:"I need to tell you something before it reaches you another way — I got this wrong, and I’m sorry. Here’s what happened, honestly, and here’s what I’m already doing about it.",
+      steady:"This one’s mine: I got it wrong. Here’s exactly what happened, here’s what I’ve done about it so far, and here’s how it doesn’t happen again.",
+      direct:"I made the mistake. No excuses, nobody else in it. Here’s the damage, here’s the fix, here’s what changes.",
+      why:"Speed and ownership. A mistake confessed early is an event; a mistake discovered is a character question. Bringing the fix with the confession proves which one it is.",
+      principle:"<strong>Marcus Aurelius:</strong> if it’s not right, don’t do it; if it’s not true, don’t say it — and what’s done, own it before the sun moves.",
+      avoidLine:"“It’s not entirely my fault, because…”",
+      avoid:"Everything after “because” is what they’ll remember. Own the whole thing and you’ll be surprised how much of it they hand back.",
+      followLine:"“Tell me what ‘made right’ looks like from where you sit, and I’ll get there.”",
+      follow:"Let them define the remedy. People are hardest on mistakes they feel shut out of fixing."
+    },
+    no:{
+      gentle:"I want to be straight with you because I respect you: I can’t take this on — not well, and not without dropping something that matters. Here’s what I can do instead.",
+      steady:"No — and I want you to hear why, once: taking this on means doing it badly or dropping something I’ve promised. Here’s the part I can do, and do right.",
+      direct:"My answer’s no on that. It’s not a lack of caring — it’s the opposite. I’d rather give you a clean no now than a broken yes later.",
+      why:"A no with a reason and a partial yes attached is information, not defiance. It tells them exactly where your wall is — and that everything inside the wall is solid.",
+      principle:"<strong>Gracián:</strong> a well-delivered refusal is worth more than a reluctant favor. The favor done badly is remembered; the refusal, kindly meant, is forgotten.",
+      avoidLine:"“Fine. Whatever. I’ll figure it out.” (when you can’t)",
+      avoid:"The resentful yes is the worst option on the table — you’ll do it badly, seethe doing it, and teach them that your no doesn’t mean no.",
+      followLine:"“I know that’s not the answer you wanted. My no is on this, not on you — ask me for the next thing and watch how fast I move.”",
+      follow:"Separate the refusal from the relationship, out loud. That sentence is the whole difference between a boundary and a wall."
+    },
+    apologize:{
+      gentle:"I owe you an apology, and I don’t want to rush it past you: I was wrong, I’m sorry for what it did to you, and I understand if it sits with you a while.",
+      steady:"I was wrong. I’m sorry — specifically for this, not in general — and here’s what I’m doing so it doesn’t happen again.",
+      direct:"Straight apology, no wrapping: I did it, it was wrong, I’m sorry. I’m not asking you to make me feel better about it.",
+      why:"Specific beats grand. “Sorry for everything” costs nothing and means it; sorry for the exact act, with the exact change, is the only apology that has ever repaired anything.",
+      principle:"<strong>Aristotle:</strong> character is habit. The apology is a sentence; the repair is the next month of behavior.",
+      avoidLine:"“I’m sorry you feel that way.”",
+      avoid:"That sentence apologizes for their feelings while acquitting you — everyone over the age of nine can hear it. If you’re not sorry for the act, don’t perform being sorry.",
+      followLine:"“You don’t owe me an answer today. I meant it, and I’ll leave it with you.”",
+      follow:"Don’t invoice them for forgiveness. Say it, mean it, and let time do the part you can’t."
+    },
+    disagree:{
+      gentle:"Can I raise something? I see this part differently, and I might be missing a piece — here’s what’s worrying me. Talk me out of it if you can.",
+      steady:"I disagree on this one, and here’s the specific part and the specific reason. If there’s something I’m not seeing, I want to see it — show me.",
+      direct:"I’m against this, once and plainly, for this reason. It’s your call — but I needed my concern said out loud before we move, not after.",
+      why:"Disagreeing with a <em>part</em>, for a <em>reason</em>, while openly inviting correction — that’s the only form of dissent that persuades instead of polarizing.",
+      principle:"<strong>Carnegie:</strong> never tell a man he’s wrong when you can show him a concern and let him arrive himself. People defend verdicts; they investigate worries.",
+      avoidLine:"“That’s a terrible idea.”",
+      avoid:"A verdict on the whole idea makes them defend the whole idea — including the part you were right about. Narrow target, or no target at all.",
+      followLine:"“You’ve decided, and I’m in. If the piece I flagged starts to move, I’ll bring it to you early.”",
+      follow:"Losing well is an investment. The person who commits fully after arguing honestly gets listened to next time."
+    },
+    badnews:{
+      gentle:"I wanted this to come from me, and early: it’s not the news either of us wanted. Here’s what happened, and here’s what I’m doing about it.",
+      steady:"No dressing on this: here’s the news, here’s what it means, and here’s my next step — already started.",
+      direct:"Bad news, straight and complete: here it is, here’s why, here’s the plan. I’d rather you be mad at the facts than at finding out late.",
+      why:"Early, first, and with a next step attached. Those three things are the entire difference between news that damages a plan and news that damages trust.",
+      principle:"<strong>Chesterfield:</strong> the manner of giving is worth more than the thing given — and that goes double when the thing is bad news.",
+      avoidLine:"“Don’t get mad, but…”",
+      avoid:"It’s an instruction nobody in history has obeyed, and it announces you’re about to hide behind their reaction. Just deliver it, calm and whole.",
+      followLine:"“That reaction’s fair. Here’s the first step, and here’s when you’ll next hear from me — from me, not through the grapevine.”",
+      follow:"Give anger a date and a deliverable to land on. A promised update, kept, rebuilds more trust than the bad news cost."
+    },
+    credit:{
+      gentle:"Can I raise something while it’s small? This mattered to me and it didn’t land right — here’s what I saw, and here’s what I’d like to happen instead.",
+      steady:"I’m bringing this to you directly because that’s how I’d want it brought to me: here’s what happened, here’s why it’s not okay with me, and here’s what fixes it.",
+      direct:"I’ll say this once, face to face: that crossed a line with me. Here’s the line, here’s what happened, here’s what I need from here on.",
+      why:"Direct, private, and specific beats loud, public, and general every time. You’re giving them a clear standard and a clean chance to meet it — which is all you actually want.",
+      principle:"<strong>Confucius:</strong> call the thing by its right name. Not “drama,” not “disrespect” in the abstract — the act, the date, the effect. Named things can be fixed.",
+      avoidLine:"“Everyone’s been saying…” / “People have noticed…”",
+      avoid:"Borrowed witnesses make you look like you needed a crowd to say it. Your own eyes and your own name are enough — and they’re harder to argue with.",
+      followLine:"“I’m glad we talked. Let’s leave it here — it’s handled unless it happens again.”",
+      follow:"Close the file out loud. A grievance with no declared end hangs over every future interaction like weather."
+    },
+    help:{
+      gentle:"I don’t ask easy, so I hope you hear what it means that I’m asking you: I need a hand with this. Here’s exactly what, and here’s when — and no is a complete answer, no hard feelings.",
+      steady:"I need help, and you’re who I trust. Here’s the situation, here’s the exact ask, here’s the deadline. If yes, I owe you — and I pay my debts.",
+      direct:"Straight: I’m in a spot. This is what I need and this is when. Yes or no, I’ll plan around the answer — just give me a real one.",
+      why:"Specific, time-bound, and with a guilt-free exit. That’s not weakness — that’s asking in a way a busy person can actually say yes to.",
+      principle:"<strong>Carnegie</strong>, via Franklin: we grow fond of people we’ve helped. A clean ask is a door you open for both of you.",
+      avoidLine:"“I know you’re super busy and you probably can’t and it’s a huge thing…”",
+      avoid:"Pre-refusing yourself talks them out of it before they’ve even heard the ask. State it plainly and let the adult across from you decide.",
+      followLine:"“Thank you — truly. And when your turn comes, don’t finish the sentence. Just call.”",
+      follow:"Name the debt out loud whether they said yes or no. Gratitude remembered is a reputation that precedes you."
+    }
+  };
+
+  /* ---------------- State + rendering ---------------- */
+  var state = { tone:"steady", scenarioId:"raise", custom:null };
+
+  var els = {
+    who: document.getElementById("who"),
+    goal: document.getElementById("goal"),
+    details: document.getElementById("details"),
+    name: document.getElementById("scenarioName"),
+    line: document.getElementById("theLine"),
+    why: document.getElementById("whyText"),
+    principle: document.getElementById("principleText"),
+    avoidLine: document.getElementById("avoidLine"),
+    avoid: document.getElementById("avoidText"),
+    followLine: document.getElementById("followLine"),
+    follow: document.getElementById("followText"),
+    copied: document.getElementById("copiedMsg")
+  };
+
+  function currentData(){
+    if (state.custom) return state.custom;
+    for (var i=0;i<SCENARIOS.length;i++) if (SCENARIOS[i].id===state.scenarioId) return SCENARIOS[i];
+    return SCENARIOS[0];
+  }
+
+  function render(){
+    var d = currentData();
+    els.name.textContent = d.title;
+    els.line.textContent = d.lines[state.tone];
+    els.why.innerHTML = d.why;
+    els.principle.innerHTML = d.principle;
+    els.avoidLine.textContent = d.avoidLine;
+    els.avoid.textContent = d.avoid;
+    els.followLine.textContent = d.followLine;
+    els.follow.textContent = d.follow;
+    els.copied.textContent = "";
+    var btns = document.querySelectorAll("#scenGrid .scen");
+    for (var i=0;i<btns.length;i++){
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-id")===state.scenarioId && !state.custom ? "true":"false");
+    }
+  }
+
+  function setTone(t){
+    state.tone = t;
+    var btns = document.querySelectorAll(".tones button");
+    for (var i=0;i<btns.length;i++) btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-tone")===t ? "true":"false");
+    render();
+  }
+  var toneOrder = ["gentle","steady","direct"];
+  function shiftTone(dir){
+    var idx = toneOrder.indexOf(state.tone);
+    idx = Math.min(2, Math.max(0, idx+dir));
+    setTone(toneOrder[idx]);
+  }
+
+  /* Scenario grid */
+  var grid = document.getElementById("scenGrid");
+  SCENARIOS.forEach(function(s){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "scen"; b.setAttribute("data-id", s.id); b.setAttribute("aria-pressed","false");
+    var whoNames = {boss:"At work",coworker:"At work",partner:"At home",family:"Family",kid:"Family",neighbor:"On your street",friend:"Between friends",customer:"With a customer"};
+    b.innerHTML = '<span class="who"></span><span class="t"></span><span class="d"></span>';
+    b.querySelector(".who").textContent = whoNames[s.who] || "Anywhere";
+    b.querySelector(".t").textContent = s.title;
+    b.querySelector(".d").textContent = s.desc;
+    b.addEventListener("click", function(){
+      state.scenarioId = s.id; state.custom = null;
+      els.who.value = s.who; els.goal.value = s.goal; els.details.value = s.details;
+      render();
+      document.getElementById("coach").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+    grid.appendChild(b);
+  });
+
+  /* Tone buttons */
+  var toneBtns = document.querySelectorAll(".tones button");
+  for (var i=0;i<toneBtns.length;i++){
+    (function(btn){ btn.addEventListener("click", function(){ setTone(btn.getAttribute("data-tone")); }); })(toneBtns[i]);
+  }
+  document.getElementById("softerBtn").addEventListener("click", function(){ shiftTone(-1); });
+  document.getElementById("firmerBtn").addEventListener("click", function(){ shiftTone(1); });
+
+  /* Changing who/goal away from the loaded scenario arms the generator */
+  function armCustom(){
+    if (!state.custom){
+      var s = currentData();
+      if (els.who.value !== s.who || els.goal.value !== s.goal) { /* will generate on Get the line */ }
+    }
+  }
+  els.who.addEventListener("change", armCustom);
+  els.goal.addEventListener("change", armCustom);
+
+  /* Get the line */
+  document.getElementById("goBtn").addEventListener("click", function(){
+    var text = (els.details.value || "").toLowerCase();
+    var matched = null;
+    for (var i=0;i<KEYWORDS.length;i++){ if (KEYWORDS[i].re.test(text)) { matched = KEYWORDS[i].id; break; } }
+    var loaded = null;
+    for (var j=0;j<SCENARIOS.length;j++) if (SCENARIOS[j].id===matched) loaded = SCENARIOS[j];
+
+    var scenarioForForm = null;
+    for (var k=0;k<SCENARIOS.length;k++) if (SCENARIOS[k].who===els.who.value && SCENARIOS[k].goal===els.goal.value) scenarioForForm = SCENARIOS[k];
+
+    if (loaded){
+      /* Their own words named a known situation — trust the words over the dropdowns */
+      state.scenarioId = loaded.id; state.custom = null;
+      els.who.value = loaded.who; els.goal.value = loaded.goal;
+    } else if (scenarioForForm && els.details.value.trim()==="") {
+      state.scenarioId = scenarioForForm.id; state.custom = null;
+    } else {
+      /* Build from the goal template, seasoned with their words */
+      var base = GOAL_FALLBACK[els.goal.value] || GOAL_FALLBACK.ask;
+      var goalNames = {ask:"Ask for something", mistake:"Own a mistake", no:"Say no / set a boundary", apologize:"Apologize", disagree:"Disagree", badnews:"Break bad news", credit:"Call something out", help:"Ask for help"};
+      state.custom = {
+        title: goalNames[els.goal.value] + " — with " + (WHO_LABEL[els.who.value] || "them"),
+        lines: base.lines, why: base.why, principle: base.principle,
+        avoidLine: base.avoidLine, avoid: base.avoid,
+        followLine: base.followLine, follow: base.follow
+      };
+      if (loaded && loaded.goal===els.goal.value){
+        /* Same goal as a known scenario: borrow its sharper avoid/follow-up */
+        state.custom.avoidLine = loaded.avoidLine; state.custom.avoid = loaded.avoid;
+        state.custom.followLine = loaded.followLine; state.custom.follow = loaded.follow;
+        state.custom.principle = loaded.principle; state.custom.why = loaded.why;
+      }
+    }
+    render();
+    document.querySelector(".resultside").scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+
+  /* Copy */
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var text = currentData().lines[state.tone];
+    function done(){ els.copied.textContent = "Copied — now say it out loud once."; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ els.copied.textContent = "Copy didn’t work here — long-press the line to copy it."; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* Init with the raise scenario loaded as a worked example */
+  els.who.value = SCENARIOS[0].who; els.goal.value = SCENARIOS[0].goal; els.details.value = SCENARIOS[0].details;
+  render();
+})();
+</script>
+</body>
+</html>
